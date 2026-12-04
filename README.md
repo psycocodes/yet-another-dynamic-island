@@ -3,8 +3,7 @@
 A dynamic-island style overlay for Hyprland, written in QML for [Quickshell](https://quickshell.org).
 It sits over your bar and expands for media, audio, Wi-Fi, Bluetooth, your phone (KDE Connect), calendar, daily tasks, a file shelf, screenshots and power actions.
 
-**Linux only.** It needs Quickshell, Wayland layer-shell and Hyprland. There is no macOS or Windows build.
-
+**Linux only.** It needs Quickshell, Wayland layer-shell and Hyprland.
 ## Requirements
 
 Required:
@@ -83,10 +82,6 @@ ln -s ~/code/island ~/.config/quickshell/island   # the running island hot-reloa
 
 Keep your changes in your clone (or a fork) and commit them; `install.sh` copies files over the install directory and would overwrite edits made there. Send a pull request if the module is useful to others.
 
-## Known limitations
-
-- Discord's accept button only focuses the app, and WhatsApp call banners don't work.
-- Tested on one Arch + Hyprland setup only. Expect missing-tool errors on others, and please open an issue.
 
 ## Credits
 
