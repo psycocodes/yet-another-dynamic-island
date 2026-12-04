@@ -10,7 +10,7 @@ It sits over your bar and expands for media, audio, Wi-Fi, Bluetooth, your phone
 Required:
 - [Quickshell](https://quickshell.org) and Hyprland
 - PipeWire with `pactl`, NetworkManager (`nmcli`), BlueZ, `systemd`/`loginctl`
-- `wl-clipboard`, `grim`, `python3`
+- `wl-clipboard`, `hyprshot`, `grim`, `python3`
 
 Optional (each feature quietly does nothing without its tool):
 - `matugen`: wallpaper-based colours (see below). Without it the island uses built-in fallback colours.
@@ -21,10 +21,19 @@ Optional (each feature quietly does nothing without its tool):
 
 ## Install
 
+**Script** (any distro):
+
 ```sh
-git clone https://github.com/psycocodes/yet-another-dynamic-island ~/.config/quickshell/island
+git clone https://github.com/psycocodes/yet-another-dynamic-island
+cd yet-another-dynamic-island
+./install.sh                         # shell + starter config
+./install.sh --waybar --matugen      # also the matching waybar config and the matugen templates
 qs -c island
 ```
+
+`--waybar` backs up your existing `config.jsonc` and `style.css` first. Re-running the script is safe and never overwrites your `config.json`.
+
+**AUR** (after it is published, see [docs/aur.md](docs/aur.md)): `yay -S yet-another-dynamic-island-git`, then `island-setup --waybar --matugen` for the per-user parts.
 
 Start it with Hyprland and bind the keys (classic `hyprland.conf` syntax):
 
@@ -40,12 +49,25 @@ Pages: `main`, `wifi`, `bt`, `android`, `calendar`, `audio`, `power`, `shelf`.
 
 ## Configuration
 
+Your settings live in `~/.config/island/config.json` (created by `install.sh`, never overwritten, reloaded live when you save). Any key you leave out keeps its default. Template: [config.example.json](config.example.json).
+
+| Key | Default | Meaning |
+|---|---|---|
+| `font` | `"SF Pro"` | UI font. A missing font falls back to your system sans. |
+| `iconFont` | `"JetBrainsMono Nerd Font Propo"` | Icon font. Use a *Propo* Nerd Font so icons stay centred. |
+| `endOfDayHour` | `14` | After this hour, an empty task list shows the badge on the idle pill. |
+| `vault` | `""` | Obsidian vault. Today's tasks come from `<vault>/Daily/YYYY-MM-DD.md`. `~/` works. Falls back to the `ISLAND_VAULT` environment variable. |
+| `fileManager` | `"nautilus"` | Opens a screenshot's folder. Must support `--select` (nautilus, dolphin). |
+| `discordCommand` | `"vesktop"` | Launched to focus Discord during a call banner. |
+
+Other data:
+
 | What | How |
 |---|---|
-| Tasks card | Set `ISLAND_VAULT` to your Obsidian vault. Today's tasks are read from `Daily/YYYY-MM-DD.md`. Unset, the card shows a hint. Export it in the environment Hyprland starts Quickshell from. |
 | Calendar | Open the calendar page and press **+**, then paste a Google Calendar *Secret address in iCal format*. URLs are stored in `~/.local/share/island/calendars.txt`. |
 | File shelf | Pinned paths live in `~/.local/share/island/pinned.txt`. |
-| Colours | Optional. Copy `extras/matugen/quickshell-colors.json` to `~/.config/matugen/templates/` and add `extras/matugen/config-snippet.toml` to your matugen config. The island reads `~/.cache/matugen/colors-quickshell.json`. |
+| Colours | Optional, follow your wallpaper: [docs/matugen.md](docs/matugen.md). |
+| Waybar | `./install.sh --waybar` installs a bar with workspaces, CPU, RAM, battery and a button that hides or shows the island. While hidden, the bar shows its own clock. Edit `~/.config/waybar/config.jsonc` freely. Needs a Nerd Font for the icons. |
 | Restart to Windows | Optional, dual-boot GRUB only. Run `sudo sh scripts/setup-windows-reboot.sh` once. It edits `/etc/default/grub` and adds a sudoers rule; read the script first. |
 
 ## Known limitations
