@@ -1,0 +1,9 @@
+singleton Theme 1.0 Theme.qml
+singleton Privacy 1.0 Privacy.qml
+singleton Events 1.0 Events.qml
+singleton Phone 1.0 Phone.qml
+singleton Tasks 1.0 Tasks.qml
+singleton Cal 1.0 Cal.qml
+singleton Media 1.0 Media.qml
+singleton Sys 1.0 Sys.qml
+Island 1.0 Island.qml
