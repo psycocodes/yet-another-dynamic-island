@@ -36,7 +36,7 @@ Repo root is the Quickshell config directory (`qs -c island` runs `shell.qml` fr
 | `config.example.json`, `install.sh` | User config template; installer (`--waybar`, `--matugen`, `--no-shell`). |
 | `waybar/` | Optional matching bar config + its scripts (`island-status.sh`/`island-toggle.sh` write and read the hide flag). |
 | `extras/matugen/` | Templates and config snippet. |
-| `docs/`, `packaging/aur/` | Matugen guide, AUR guide and PKGBUILD. |
+| `docs/`, `packaging/aur/` | Matugen guide; PKGBUILD for the (not yet published) AUR package. |
 
 ## Data flow per feature
 

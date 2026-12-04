@@ -33,8 +33,6 @@ qs -c island
 
 `--waybar` backs up your existing `config.jsonc` and `style.css` first. Re-running the script is safe and never overwrites your `config.json`.
 
-**AUR** (after it is published, see [docs/aur.md](docs/aur.md)): `yay -S yet-another-dynamic-island-git`, then `island-setup --waybar --matugen` for the per-user parts.
-
 Start it with Hyprland and bind the keys (classic `hyprland.conf` syntax):
 
 ```conf
@@ -69,6 +67,20 @@ Other data:
 | Colours | Optional, follow your wallpaper: [docs/matugen.md](docs/matugen.md). |
 | Waybar | `./install.sh --waybar` installs a bar with workspaces, CPU, RAM, battery and a button that hides or shows the island. While hidden, the bar shows its own clock. Edit `~/.config/waybar/config.jsonc` freely. Needs a Nerd Font for the icons. |
 | Restart to Windows | Optional, dual-boot GRUB only. Run `sudo sh scripts/setup-windows-reboot.sh` once. It edits `/etc/default/grub` and adds a sudoers rule; read the script first. |
+
+## Build your own modules
+
+The repo ships an agent skill, [`.claude/skills/island-dev/SKILL.md`](.claude/skills/island-dev/SKILL.md), that teaches a coding agent (Claude Code reads it automatically when you open this repo) what the island is for, how it is wired, and the step-by-step recipe for each kind of change: a new page, pop-out, shared singleton, helper script, setting or idle indicator. Other agents can be pointed at the same file.
+
+Typical loop:
+
+```sh
+git clone https://github.com/psycocodes/yet-another-dynamic-island ~/code/island
+ln -s ~/code/island ~/.config/quickshell/island   # the running island hot-reloads as you edit
+# then ask your agent: "add a weather page to the island"
+```
+
+Keep your changes in your clone (or a fork) and commit them; `install.sh` copies files over the install directory and would overwrite edits made there. Send a pull request if the module is useful to others.
 
 ## Known limitations
 

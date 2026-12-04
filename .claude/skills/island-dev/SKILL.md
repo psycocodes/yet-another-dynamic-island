@@ -30,6 +30,10 @@ Design values that should guide every change:
 
 Read `references/architecture.md` for the full file map and the data flow of each feature. Read `references/recipes.md` before you implement any of the common changes listed below.
 
+## Who uses this skill
+
+Two kinds of people: the maintainer, and **users building their own modules** on top of the island (a page for their own service, a pop-out for another app). For both, work in a git clone, not in the installed copy: `install.sh` overwrites files in `~/.config/quickshell/island`. The quickest loop is `ln -s <clone> ~/.config/quickshell/island` so the running island hot-reloads your edits; then commit in the clone. Keep personal choices (paths, accounts, app names) in `Config`/`config.json` rather than in the module, so the module can be shared as a pull request.
+
 ## Which recipe do I need?
 
 | You want to… | Go to (references/recipes.md) |
@@ -42,7 +46,7 @@ Read `references/architecture.md` for the full file map and the data flow of eac
 | Add an idle-pill indicator | "Add an idle indicator" |
 | Add an IPC command or keybind | "Add an IPC command" |
 | Change colours/theme | `docs/matugen.md` + `Theme.qml` |
-| Change install, waybar pairing, AUR | "Packaging and install" |
+| Change install, waybar pairing, packaging | "Packaging and install" |
 
 ## Rules that prevent the usual breakage
 
