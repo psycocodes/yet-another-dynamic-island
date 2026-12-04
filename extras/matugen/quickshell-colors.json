@@ -1,0 +1,10 @@
+{
+  "bg": "{{colors.surface.default.hex}}",
+  "pill": "{{colors.surface_container_high.default.hex}}",
+  "pillHover": "{{colors.surface_container_highest.default.hex}}",
+  "fill": "{{colors.primary.default.hex}}",
+  "fillText": "{{colors.on_primary.default.hex}}",
+  "text": "{{colors.on_surface.default.hex}}",
+  "subtext": "{{colors.on_surface_variant.default.hex}}",
+  "accent": "{{colors.error.default.hex}}"
+}
