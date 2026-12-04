@@ -11,6 +11,7 @@ here=$(dirname "$(readlink -f "$0")")
 cfg=${XDG_CONFIG_HOME:-$HOME/.config}
 stamp=$(date +%Y%m%d-%H%M%S)
 shell=1 waybar=0 matugen=0
+[ -e "$here/shell.qml" ] || shell=0   # packaged copy: the package already installed the shell
 for a in "$@"; do
     case $a in
         --waybar) waybar=1 ;; --matugen) matugen=1 ;; --no-shell) shell=0 ;;
