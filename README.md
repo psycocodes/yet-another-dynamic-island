@@ -13,7 +13,7 @@ Required:
 - `wl-clipboard`, `hyprshot`, `grim`, `python3`
 
 Optional (each feature quietly does nothing without its tool):
-- `matugen`: wallpaper-based colours (see below). Without it the island uses built-in fallback colours.
+- `matugen`: wallpaper-based colours ([guide](docs/matugen.md)). Without it the island uses built-in fallback colours.
 - KDE Connect (`kdeconnect-cli`, `busctl`): phone page, battery and call banners
 - `satty` (or `swappy`): annotate screenshots
 - `sshfs`: mount phone storage
@@ -76,6 +76,7 @@ Typical loop:
 
 ```sh
 git clone https://github.com/psycocodes/yet-another-dynamic-island ~/code/island
+mv ~/.config/quickshell/island ~/.config/quickshell/island.bak 2>/dev/null   # if you ran install.sh before
 ln -s ~/code/island ~/.config/quickshell/island   # the running island hot-reloads as you edit
 # then ask your agent: "add a weather page to the island"
 ```
