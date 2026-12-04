@@ -8,7 +8,7 @@ import Quickshell.Services.Notifications
 // A notice is {kind: "call"|"toast", source, title, subtitle, icon, url, number, actions: [names]}.
 Singleton {
     id: root
-    readonly property string scripts: Quickshell.env("HOME") + "/.config/quickshell/island/scripts"
+    readonly property string scripts: Quickshell.shellDir + "/scripts"
     property var notice: null
     property var queue: []
     property string panel: "" // "<screen>:<page>" of the open control center, "" when closed
