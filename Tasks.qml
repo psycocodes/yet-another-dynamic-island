@@ -6,7 +6,7 @@ import Quickshell.Io
 // Today's tasks from the Obsidian daily note (scripts/tasks.py does all reading/writing).
 Singleton {
     id: root
-    readonly property int endOfDayHour: 14 // after this, an empty day shows the badge on the idle pill
+    readonly property int endOfDayHour: Config.endOfDayHour // after this, an empty day shows the badge on the idle pill
     property var tasks: []
     property int max: 3
     property string error: ""
@@ -23,7 +23,7 @@ Singleton {
     function later(i) { run("later", String(i)) }
 
     function run(cmd, arg) {
-        const p = job.createObject(root, { command: [Events.scripts + "/tasks.py", cmd].concat(arg !== undefined ? [arg] : []) })
+        const p = job.createObject(root, { command: [Events.scripts + "/tasks.py", cmd].concat(arg !== undefined ? [arg] : []), environment: ({ ISLAND_VAULT: Config.vault }) })
         p.running = true
     }
     Component {
@@ -44,7 +44,7 @@ Singleton {
     }
     // re-read when the note changes (edited in Obsidian, or synced from another device)
     FileView {
-        path: Quickshell.env("ISLAND_VAULT") ? Quickshell.env("ISLAND_VAULT") + "/Daily/" + root.day + ".md" : ""
+        path: Config.vault ? Config.vault + "/Daily/" + root.day + ".md" : ""
         watchChanges: true
         onFileChanged: root.run("list")
         onLoaded: root.run("list")
