@@ -1,0 +1,42 @@
+# Maintainer: Your Name <you@example.com>
+pkgname=yet-another-dynamic-island-git
+pkgver=0.r0.0000000
+pkgrel=1
+pkgdesc='Dynamic Island style overlay for Hyprland, built on Quickshell'
+arch=('any')
+url='https://github.com/psycocodes/yet-another-dynamic-island'
+license=('GPL-3.0-or-later') # TODO: set to the licence you chose; assets/discord.svg is GPL-3.0 (Papirus)
+depends=('quickshell' 'hyprland' 'python' 'networkmanager' 'bluez' 'libpulse' 'wl-clipboard' 'hyprshot' 'ttf-jetbrains-mono-nerd')
+makedepends=('git')
+optdepends=('matugen: wallpaper-based colours (docs/matugen.md)'
+            'waybar: the bundled bar config (island-setup --waybar)'
+            'kdeconnect: phone page, battery and call banners'
+            'satty: annotate screenshots'
+            'swappy: annotate screenshots (fallback for satty)'
+            'sshfs: mount phone storage')
+provides=('yet-another-dynamic-island')
+conflicts=('yet-another-dynamic-island')
+source=("$pkgname::git+$url.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$pkgname"
+  printf '0.r%s.%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+package() {
+  cd "$pkgname"
+  # Quickshell looks for packaged configs in $XDG_CONFIG_DIRS/quickshell/<name>, so `qs -c island` just works
+  local shell="$pkgdir/etc/xdg/quickshell/island"
+  install -d "$shell"
+  cp -r qmldir *.qml modules scripts assets "$shell"/
+  chmod 755 "$shell"/scripts/*
+
+  # setup helper: per-user config, waybar pairing and matugen templates (island-setup --waybar --matugen)
+  local share="$pkgdir/usr/share/$pkgname"
+  install -d "$share"
+  cp -r install.sh config.example.json waybar extras docs "$share"/
+  chmod 755 "$share/install.sh" "$share"/waybar/scripts/*
+  install -d "$pkgdir/usr/bin"
+  ln -s "/usr/share/$pkgname/install.sh" "$pkgdir/usr/bin/island-setup"
+}
