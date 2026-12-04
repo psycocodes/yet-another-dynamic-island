@@ -40,11 +40,11 @@ Singleton {
             Quickshell.execDetached(["sh", "-c", "pactl list sink-inputs | awk '/^Sink Input/{id=substr($3,2)} /application.(name|process.binary) = .*([Vv]esktop|[Dd]iscord)/{print id}' | sort -u | while read i; do pactl set-sink-input-mute $i 1; (sleep 12; pactl set-sink-input-mute $i 0) & done"])
         else if (a === "focus") {
             const def = discordNote?.actions.find(x => x.identifier === "default")
-            if (def) def.invoke(); else Quickshell.execDetached(["vesktop"]) // second launch focuses the window
+            if (def) def.invoke(); else Quickshell.execDetached([Config.discordCommand]) // second launch focuses the window
         }
         else if (a === "sms") Quickshell.execDetached([scripts + "/phone.sh", "sms", n.number, "Can't talk right now, I'll call you back."])
         else if (a === "open") Quickshell.execDetached(["xdg-open", n.url])
-        else if (a === "folder") Quickshell.execDetached(["nautilus", "--select", decodeURIComponent(n.url.replace(/^file:\/\//, ""))]) // xdg default for folders is an editor here
+        else if (a === "folder") Quickshell.execDetached([Config.fileManager, "--select", decodeURIComponent(n.url.replace(/^file:\/\//, ""))]) // xdg-open would pick an editor for folders here
         else if (a === "edit") Quickshell.execDetached([scripts + "/shot.sh", "annotate", n.url.replace(/^file:\/\//, "")])
         else if (a === "phone") Quickshell.execDetached([scripts + "/phone.sh", "share", n.url.replace(/^file:\/\//, "")]) // send to the phone over KDE Connect
         else if (a === "copy") Quickshell.execDetached(["wl-copy", n.url])
