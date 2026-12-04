@@ -59,7 +59,7 @@ The island watches `~/.cache/matugen/colors-quickshell.json` and recolours immed
 | `fillText` | `on_primary` | text and icons on `fill` |
 | `text` | `on_surface` | main text |
 | `subtext` | `on_surface_variant` | secondary text |
-| `accent` | `error` | alerts, the call-silence button |
+| `accent` | `error` | destructive buttons, the recording indicator, the "day ended" badge |
 
 Two status colours, `danger` (red) and `success` (green), are derived in `Theme.qml` from `accent` and `fill`, so they shift with the theme as well.
 
