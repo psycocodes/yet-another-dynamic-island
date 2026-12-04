@@ -7,7 +7,7 @@ note stays byte-identical. N is the index into the `tasks` list printed by `list
 """
 import json, os, re, sys, tempfile, datetime
 
-VAULT = os.environ.get("ISLAND_VAULT", "/shared/zettelkasten")
+VAULT = os.environ.get("ISLAND_VAULT", "")  # your Obsidian vault; unset = tasks card shows a hint
 MAX = 3  # the "max 3 a day" rule from the daily template
 TASK = re.compile(r"^- \[( |x|X)\] ?(.*)$")
 
@@ -154,6 +154,9 @@ if __name__ == "__main__":
         selftest()
     else:
         day = datetime.date.today().isoformat()
+        if not VAULT:
+            print(json.dumps({"error": "set ISLAND_VAULT to your Obsidian vault path"}))
+            sys.exit(1)
         try:
             print(json.dumps(run(cmd, sys.argv[2] if len(sys.argv) > 2 else None, VAULT, day)))
         except SystemExit as e:

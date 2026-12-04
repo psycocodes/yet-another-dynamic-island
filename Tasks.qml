@@ -44,7 +44,7 @@ Singleton {
     }
     // re-read when the note changes (edited in Obsidian, or synced from another device)
     FileView {
-        path: "/shared/zettelkasten/Daily/" + root.day + ".md"
+        path: Quickshell.env("ISLAND_VAULT") ? Quickshell.env("ISLAND_VAULT") + "/Daily/" + root.day + ".md" : ""
         watchChanges: true
         onFileChanged: root.run("list")
         onLoaded: root.run("list")
