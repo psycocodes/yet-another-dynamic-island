@@ -17,10 +17,8 @@ Singleton {
     // follow matugen (error hue for red, fill tone for green) instead of being fixed neon hex values.
     readonly property color danger: Qt.tint("#d9444a", Qt.alpha(c.accent, 0.22))
     readonly property color success: Qt.tint("#2f9a64", Qt.alpha(c.fill, 0.08))
-    readonly property string font: "SF Pro"
-    // Proportional Nerd Font: glyph width == advance, so icons centre properly (the plain/Mono
-    // variants overflow or shrink their cell, which shifted icons off-centre)
-    readonly property string iconFont: "JetBrainsMono Nerd Font Propo"
+    readonly property string font: Config.font
+    readonly property string iconFont: Config.iconFont
 
     // Layout scale (8-pt grid, Apple-style concentric corners: outer = inner + padding)
     readonly property int gap: 10      // between modules
