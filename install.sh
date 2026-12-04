@@ -40,7 +40,7 @@ if [ $matugen = 1 ]; then
     mkdir -p "$cfg/matugen/templates"
     cp "$here/extras/matugen/quickshell-colors.json" "$here/extras/matugen/waybar-colors.css" "$cfg/matugen/templates/"
     conf=$cfg/matugen/config.toml
-    backed=0
+    backed=0; [ -e "$conf" ] || backed=1 # nothing to back up yet
     for t in quickshell waybar; do
         grep -q "^\[templates.$t\]" "$conf" 2>/dev/null && continue
         [ $backed = 0 ] && [ -e "$conf" ] && cp -p "$conf" "$conf.bak-$stamp" && backed=1
