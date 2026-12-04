@@ -1,0 +1,64 @@
+{
+	"layer": "top",
+	"position": "top",
+	"reload_style_on_change": true,
+	"modules-left": ["hyprland/workspaces"],
+	"modules-center": ["custom/islandclock"], // the island draws the clock here; this one shows only while the island is hidden
+	"modules-right": [
+		"custom/cpu",
+		"memory",
+		"custom/battery",
+		"custom/island"
+	],
+	"hyprland/workspaces": {
+		"all-outputs": false,
+		"format": "{name} <span font_size='10pt'>{windows}</span>",
+		"show-special": true,
+		"special-visible-only": true,
+		"window-rewrite-default": "",
+		"window-rewrite": {
+			"class<zen>": "󰈹",
+			"class<firefox>": "󰈹",
+			"kitty": "",
+			"obsidian": "󰠮",
+			"code": "󰨞",
+			"title<btop>": "󰊚",
+			"spotify": "",
+			"nautilus": "",
+			"steam": "",
+			"discord": ""
+		}
+	},
+	"custom/cpu": {
+		"exec": "~/.config/waybar/scripts/cpu.sh",
+		"return-type": "json",
+		"interval": 3,
+		"escape": false
+	},
+	"memory": {
+		"interval": 5,
+		"states": { "warning": 75, "critical": 90 },
+		"format": "<span size='80%' alpha='55%'>RAM</span> {percentage}%",
+		"tooltip-format": "RAM {used:0.1f} / {total:0.1f} GiB\nSwap {swapUsed:0.1f} / {swapTotal:0.1f} GiB"
+	},
+	"custom/battery": {
+		"exec": "~/.config/waybar/scripts/battery.sh",
+		"return-type": "json",
+		"interval": 10,
+		"signal": 11
+	},
+	// Hides/shows the island. Signal 9 makes this button and the clock above refresh.
+	"custom/island": {
+		"exec": "~/.config/waybar/scripts/island-status.sh button",
+		"return-type": "json",
+		"interval": "once",
+		"signal": 9,
+		"on-click": "~/.config/waybar/scripts/island-toggle.sh"
+	},
+	"custom/islandclock": {
+		"exec": "~/.config/waybar/scripts/island-status.sh clock",
+		"return-type": "json",
+		"interval": 20,
+		"signal": 9
+	}
+}

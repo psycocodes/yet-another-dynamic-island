@@ -1,0 +1,94 @@
+@import url("../../.cache/matugen/colors-waybar.css");
+
+* {
+	font-size: 13.8px;
+	font-family: "SF Pro", "Font Awesome 7 Free Solid",
+		"Font Awesome 6 Free Regular", "Font Awesome 6 Brands Regular",
+		"Symbols Nerd Font Mono", "Symbols Nerd Font";
+	font-weight: 700;
+	transition: all 0.5s ease;
+}
+window#waybar {
+    background: alpha(black, 0.32);
+    color: @foreground;
+
+    margin: 6px 8px 6px 8px;
+    padding: 0px;
+
+}
+.modules-left {
+	margin: 2px 0px 0px 6px;
+}
+.modules-center {
+	margin: 2px 0px 0px 0px;
+}
+.modules-right {
+	margin: 2px 8px 0px 8px;
+}
+tooltip {
+	background: alpha(black, 0.50);
+	border: 0.5px solid alpha(white, 0.2);
+	color: @foreground;
+	font-weight: 400;
+}
+#cpu:hover,
+#memory:hover {
+	color: @color2;
+}
+
+.modules-right .module,
+.modules-left .module,
+.modules-center .module {
+	color: @foreground;
+}
+
+#custom-battery,
+#custom-island,
+#custom-islandclock,
+#cpu,
+#custom-cpu,
+#memory,
+#workspaces {
+	color: @foreground;
+	padding: 8px 5px;	
+	margin: 0px 3px;
+}
+
+/* CPU and RAM: white when fine (<75%), yellow when concerning (>=75%), red when bad (>=90%) */
+#cpu.warning, #custom-cpu.warning, #memory.warning { color: #e0b440; }
+#cpu.critical, #custom-cpu.critical, #memory.critical { color: #e06c66; font-weight: bold; }
+
+#custom-battery.critical { color: #fe3d61; font-weight: bold; animation: blink 0.8s ease-in-out infinite; }
+#custom-battery.charging { color: #a6e3a1; font-weight: bold; }
+#custom-battery.saver { color: #e0b440; font-weight: bold; } /* power saver: yellow, like iOS Low Power Mode */
+
+@keyframes blink {
+	0% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.2;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
+#workspaces {
+	margin-left: 0px;
+}
+
+#workspaces button {
+	all: unset;
+	padding: 0px 10px;
+}
+#workspaces button label {
+	color: alpha(@foreground, 0.5);
+}
+#workspaces button:hover label {
+	color: alpha(@foreground, 0.85);
+}
+#workspaces button.active label {
+	color: alpha(@foreground, 1);
+	font-weight: bold;
+}
