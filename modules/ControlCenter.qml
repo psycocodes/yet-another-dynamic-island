@@ -111,7 +111,7 @@ ColumnLayout {
                 level: root.btDevice?.batteryAvailable ? Math.round(root.btDevice.battery * 100) : -1
                 levelColor: level <= 20 ? "#ff453a" : "#aeaeb2" // battery: red low, crisp Apple grey default
                 active: root.adapter?.enabled ?? false
-                onToggled: root.sh("~/.config/waybar/scripts/bt-toggle.sh")
+                onToggled: root.sh(Events.scripts + "/bt-toggle.sh")
                 onOpened: root.page = "bt"
             }
         }
