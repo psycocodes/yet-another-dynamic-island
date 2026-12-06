@@ -85,3 +85,7 @@ Keep your changes in your clone (or a fork) and commit them; `install.sh` copies
 ## Credits
 
 `assets/discord.svg` is derived from the Papirus icon theme (GPL-3.0).
+
+## License
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).
