@@ -5,6 +5,8 @@ It sits over your bar and expands for media, audio, Wi-Fi, Bluetooth, your phone
 
 https://github.com/user-attachments/assets/8ae113b8-314f-4a8f-a90f-35215877e2fb
 
+![The island expanded over a desktop, dark theme](docs/screenshot.png)
+
 ## Required:
 - [Quickshell](https://quickshell.org) and Hyprland
 - PipeWire with `pactl`, NetworkManager (`nmcli`), BlueZ, `systemd`/`loginctl`
