@@ -1,11 +1,11 @@
-# Maintainer: Your Name <you@example.com>
+# Maintainer: Mohikshit Ghorai <gmohikshit at gmail dot com>
 pkgname=yet-another-dynamic-island-git
 pkgver=0.r0.0000000
 pkgrel=1
 pkgdesc='Dynamic Island style overlay for Hyprland, built on Quickshell'
 arch=('any')
 url='https://github.com/psycocodes/yet-another-dynamic-island'
-license=('GPL-3.0-or-later') # TODO: set to the licence you chose; assets/discord.svg is GPL-3.0 (Papirus)
+license=('GPL-3.0-or-later')
 depends=('quickshell' 'hyprland' 'python' 'networkmanager' 'bluez' 'libpulse' 'wl-clipboard' 'hyprshot' 'ttf-jetbrains-mono-nerd')
 makedepends=('git')
 optdepends=('matugen: wallpaper-based colours (docs/matugen.md)'
