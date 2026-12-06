@@ -3,6 +3,9 @@
 A dynamic-island style overlay for Hyprland, written in QML for [Quickshell](https://quickshell.org).
 It sits over your bar and expands for media, audio, Wi-Fi, Bluetooth, your phone (KDE Connect), calendar, daily tasks, a file shelf, screenshots and power actions.
 
+[![Demo: the island expanded over a sunset wallpaper, tinted to match it. Click to watch the video.](docs/demo.jpg)](docs/demo.mp4)
+
+*Click the image to watch the demo (1:21).*
 
 ## Required:
 - [Quickshell](https://quickshell.org) and Hyprland
