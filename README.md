@@ -4,7 +4,7 @@ A dynamic-island style overlay for Hyprland, written in QML for [Quickshell](htt
 It sits over your bar and expands for media, audio, Wi-Fi, Bluetooth, your phone (KDE Connect), calendar, daily tasks, a file shelf, screenshots and power actions.
 
 
-# Required:
+## Required:
 - [Quickshell](https://quickshell.org) and Hyprland
 - PipeWire with `pactl`, NetworkManager (`nmcli`), BlueZ, `systemd`/`loginctl`
 - `wl-clipboard`, `hyprshot`, `grim`, `python3`
